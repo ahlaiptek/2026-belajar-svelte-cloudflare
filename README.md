@@ -43,3 +43,9 @@ Saat menghubungkan repository ke **Cloudflare Workers (Workers Builds)** di dash
   *(atau `npx wrangler deploy`)*
 
 Pastikan `wrangler.jsonc` sudah di-commit dan di-push ke repository Git agar terbaca saat proses deploy di Cloudflare.
+
+## 3. Kenapa `wrangler` Tidak Perlu Ada di `package.json`?
+
+- **`bunx` / `npx` menjalankan secara otomatis saat deploy**: Ketika Cloudflare menjalankan `bunx wrangler deploy` (atau `npx wrangler deploy`), CLI `wrangler` akan otomatis diunduh sementara di environment build Cloudflare meskipun tidak terpasang di `package.json`.
+- **Tidak berjalan di production**: `wrangler` hanya berfungsi sebagai alat CLI untuk mengunggah hasil build (`./dist`). Saat aplikasi diakses pengguna di production, Cloudflare langsung melayani file statis tersebut tanpa `wrangler`.
+- **Opsional untuk lokal**: Memasang `wrangler` di `devDependencies` (`bun add -d wrangler`) hanya diperlukan jika ingin menjalankan `wrangler` secara lokal atau mengaktifkan autocomplete `$schema` di editor.
